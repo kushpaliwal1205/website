@@ -70,7 +70,7 @@
   function size() {
     const r = cv.getBoundingClientRect(); if (!r.width || (r.width === W && r.height === H)) return;
     W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    wl = H * .57; bedY = H * .795; gaugeX = W * (W < 600 ? .82 : .76); dye.length = 0;
+    const narrow = W < 760; wl = H * (narrow ? .65 : .57); bedY = H * (narrow ? .85 : .795); gaugeX = W * (W < 600 ? .82 : .76); dye.length = 0;
     const s = strip.getBoundingClientRect(); strip.width = s.width * dpr; strip.height = s.height * dpr;
     paintScene();
     release(W * .13, (wl + bedY) / 2 - 12);
