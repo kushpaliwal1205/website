@@ -36,11 +36,7 @@
     const a = Math.atan2(y2 - y1, x2 - x1); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
     c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - head * Math.cos(a - .4), y2 - head * Math.sin(a - .4)); c.lineTo(x2 - head * Math.cos(a + .4), y2 - head * Math.sin(a + .4)); c.closePath(); c.fillStyle = c.strokeStyle; c.fill();
   }
-  function grid(c, w, h) {
-    c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.lineWidth = 1;
-    c.strokeStyle = '#F0F3F4'; c.beginPath(); for (let x = .5; x < w; x += 12) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = .5; y < h; y += 12) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke();
-    c.strokeStyle = '#E3E9EB'; c.beginPath(); for (let x = .5; x < w; x += 60) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = .5; y < h; y += 60) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke();
-  }
+  function grid(c, w, h) { c.fillStyle = '#F6F9FA'; c.fillRect(0, 0, w, h); }
   function tile(size, draw) { const t = document.createElement('canvas'); t.width = t.height = size; draw(t.getContext('2d'), size); return t; }
   const tiles = {
     hatch: tile(10, (c, n) => { c.fillStyle = '#F1F3F4'; c.fillRect(0, 0, n, n); c.strokeStyle = '#97A4A9'; c.lineWidth = 1; c.beginPath(); c.moveTo(-1, n + 1); c.lineTo(n + 1, -1); c.stroke(); }),
@@ -126,7 +122,7 @@
       // runoff on the surface
       if (play > 0 && st.runoff > 0) { const n = Math.min(26, q * .6); c.strokeStyle = LINE; c.lineWidth = 1.2; for (let i = 0; i < n; i++) { const u = (drops[i][0] + t * .12 * drops[i][2]) % 1, x = u * (rx - 20), y = gy(x) - 5; const x2 = x + 14, y2 = gy(x2) - 5; arrow(c, x, y, x2, y2, 4); } }
       if (raining) { c.strokeStyle = 'rgba(79,95,102,.55)'; c.lineWidth = 1; c.beginPath(); const n = clamp(p * 1.2, 20, 170); for (let i = 0; i < n; i++) { const y = ((drops[i][1] + t * 1.6 * drops[i][2]) % 1) * h * .8, x = drops[i][0] * w; c.moveTo(x, y); c.lineTo(x - 2.5, y + 13); } c.stroke(); }
-      text(c, play >= 0 ? `Hour ${Math.floor(now)}` : 'Catchment section, before the storm', 14, 20, { c: INK, s: 15 });
+      text(c, play >= 0 ? `Hour ${Math.floor(now)}` : 'Before the storm', 14, 20, { c: INK, s: 15 });
     });
     const pl = scene('stormPlot', (c, w, h) => {
       const line = s => Array.from({ length: 101 }, (_, i) => [i * SPAN / 100, s.flow(i * SPAN / 100)]), ym = Math.max(50, st.peak * 1.12), stp = ym > 200 ? 100 : ym > 90 ? 40 : 20;
@@ -136,7 +132,7 @@
     function finish() {
       play = -1; const { p, f } = val(), dry = st.peak <= LIMIT, pk = fmt(st.peak);
       $('runStorm').textContent = 'Run the storm again';
-      if (p >= 80 && f >= .6 && dry) verdict('storm', true, `Target met. ${fmt(f * 100)}% paved and the river peaked at ${pk} m³/s, under the bridge.`);
+      if (p >= 80 && f >= .6 && dry) verdict('storm', true, `You did it. ${fmt(f * 100)}% paved and the river peaked at ${pk} m³/s, under the bridge.`);
       else if (!dry) verdict('storm', false, `The river peaked at ${pk} m³/s and overtopped the bridge. Pave less, or hold more water back.`);
       else verdict('storm', false, `The bridge is clear at ${pk} m³/s, ${f < .6 ? 'but the town is under 60% paved.' : 'but the storm was smaller than 80 mm.'}`);
     }
@@ -183,7 +179,7 @@
     });
     function splash(x) {
       stone = null; rip.push({ x0: x, up: x, dn: x, a: 18 });
-      if (R.froude > 1.02) verdict('channel', true, `Target met. The river runs at ${fmt(R.speed, 1)} m/s and a ripple manages only ${fmt(R.wave, 1)} m/s, so it never makes it upstream.`);
+      if (R.froude > 1.02) verdict('channel', true, `You did it. The river runs at ${fmt(R.speed, 1)} m/s and a ripple manages only ${fmt(R.wave, 1)} m/s, so it never makes it upstream.`);
       else verdict('channel', false, `The ripple moves at ${fmt(R.wave, 1)} m/s and the river at ${fmt(R.speed, 1)} m/s, so it still gets upstream. Make the river faster or shallower.`);
     }
     const toss = x => { if (calm.matches) { splash(x); for (let i = 0; i < 10; i++) sc.paint(.1); } else stone = { x, y: 0, v: 160 }; };
@@ -220,21 +216,21 @@
       // injection and station
       c.strokeStyle = INK; c.lineWidth = 1.2; arrow(c, X(0), y0 - 26, X(0), y0 + 18, 7);
       c.beginPath(); c.arc(gx, (y0 + y1) / 2 + mid(gx), 8, 0, 7); c.fillStyle = '#fff'; c.fill(); c.stroke(); c.beginPath(); c.moveTo(gx - 5, (y0 + y1) / 2 + mid(gx) - 5); c.lineTo(gx + 5, (y0 + y1) / 2 + mid(gx) + 5); c.moveTo(gx + 5, (y0 + y1) / 2 + mid(gx) - 5); c.lineTo(gx - 5, (y0 + y1) / 2 + mid(gx) + 5); c.stroke();
-      text(c, slim ? 'Station B' : 'Station B, 300 m', gx, y0 - 22 + mid(gx), { a: 'center', c: INK }); if (!slim) text(c, 'Release', X(0) + 10, y0 - 20, { c: INK });
-      text(c, 'River, plan view', 14, y1 - 14 + mid(60), { c: INK }); text(c, 'Streambed storage, section', 14, b1 + 16 > h - 4 ? b1 - 14 : b1 + 16, { c: INK });
+      text(c, slim ? 'Sensor' : 'Sensor, 300 m downstream', gx, y0 - 22 + mid(gx), { a: 'center', c: INK }); if (!slim) text(c, 'Dye goes in', X(0) + 10, y0 - 20, { c: INK });
+      text(c, 'River, seen from above', 14, y1 - 14 + mid(60), { c: INK }); text(c, 'Gravel under the river', 14, b1 + 16 > h - 4 ? b1 - 14 : b1 + 16, { c: INK });
       text(c, `${Math.floor(now / 60)} minutes after release`, slim ? 14 : w / 2, 20, { a: slim ? 'left' : 'center', s: 15, c: INK });
-      if (w > 620) text(c, 'Shade is logarithmic: each step lighter is far less tracer', w - 14, b1 + 16 > h - 4 ? h - 12 : b1 + 16, { a: 'right' });
+      if (w > 620) text(c, 'Lighter shading means much less dye', w - 14, b1 + 16 > h - 4 ? h - 12 : b1 + 16, { a: 'right' });
     });
     const pl = scene('tracerPlot', (c, w, h) => {
       const log = $('logY').checked, pk = ghost.peak, s = x => x.curve.map(([t, v]) => [t / 60, v / pk]);
-      plot(c, w, h, { xm: 120, ym: 1.08, log, xt: [0, 20, 40, 60, 80, 100, 120], yt: log ? [1, .1, .01, .001] : [0, .5, 1], yf: v => v * 100 + '%', xl: 'Minutes after release', yl: 'Tracer at station B, relative to no exchange', now: now / 60,
-        series: [{ pts: s(ghost), c: GREY, dash: [6, 4], w: 1.6, tag: ['No exchange', ghost.peakTime / 60 + 4, .93] }, { pts: s(R), c: DYE, fill: log ? null : 'rgba(180,35,58,.07)', tag: R.peak / pk < .9 ? ['With bed exchange', R.peakTime / 60 + 5, Math.max(.16, R.peak / pk * .75)] : null }] });
+      plot(c, w, h, { xm: 120, ym: 1.08, log, xt: [0, 20, 40, 60, 80, 100, 120], yt: log ? [1, .1, .01, .001] : [0, .5, 1], yf: v => v * 100 + '%', xl: 'Minutes after release', yl: 'Dye at the sensor, compared with no gravel', now: now / 60,
+        series: [{ pts: s(ghost), c: GREY, dash: [6, 4], w: 1.6, tag: ['No gravel', ghost.peakTime / 60 + 4, .93] }, { pts: s(R), c: DYE, fill: log ? null : 'rgba(180,35,58,.07)', tag: R.peak / pk < .9 ? ['With gravel', R.peakTime / 60 + 5, Math.max(.16, R.peak / pk * .75)] : null }] });
     }); pl.still = 1;
     const mins = () => Math.floor(R.linger / 60);
     function judge() {
       const u = +$('vel').value, m = mins(), keep = +$('fate').value === 0;
       if (!keep) verdict('tracer', false, 'This one breaks down on the way. Switch back to the dye that never breaks down to try the challenge.');
-      else if (u >= .2999 && m >= 50) verdict('tracer', true, `Target met. The dye lingered for ${m} minutes, thanks to just the right amount of hiding in the gravel.`);
+      else if (u >= .2999 && m >= 50) verdict('tracer', true, `You did it. The dye lingered for ${m} minutes, thanks to just the right amount of hiding in the gravel.`);
       else verdict('tracer', false, `The dye lingered for ${m} minutes. ${u < .2999 ? 'The river also has to run at 0.3 m/s or faster.' : 'Try a different amount of swapping, and slow the river if you can.'}`);
     }
     let wait = 0; const upd = () => {
@@ -280,14 +276,14 @@
       level(c, w - 36, st, ''); text(c, 'Water table before pumping', w - 52, st - 13, { a: 'right' });
       if (S.s > .08) text(c, `Down ${fmt(S.s, 1)} m`, nx + 16 > w - 100 ? nx - 14 : nx + 16, wt(nx) + 20, { c: DYE, b: 1, a: nx + 16 > w - 100 ? 'right' : 'left' });
       if (S.dry) text(c, 'Well running dry', wx + 16, base - 22, { c: DYE, b: 1, s: 15 });
-      text(c, 'Bedrock', 12, (base + h) / 2 + 2, { c: INK }); if (w > 560) text(c, 'Vertical scale exaggerated', w - 12, (base + h) / 2 + 2, { a: 'right' });
+      text(c, 'Bedrock', 12, (base + h) / 2 + 2, { c: INK }); if (w > 560) text(c, 'Not to scale', w - 12, (base + h) / 2 + 2, { a: 'right' });
     });
     const upd = () => {
       const Q = +$('pump').value, t = days(), d = +$('dist').value, T = +$('soil').value, s = P.drawdown(Q, T, .15, d, t), sw = P.drawdown(Q, T, .15, .3, t);
       S = { Q, t, r: d, s, sw, dry: sw > THICK * .66 }; $('pumpOut').textContent = fmt(Q) + ' m³ a day'; $('daysOut').textContent = t === 1 ? '1 day' : t + ' days'; $('distOut').textContent = d + ' m';
       $('wellNums').innerHTML = [['Drop at the town well', S.dry ? 'Too deep' : fmt(sw, 1) + ' m'], ['Drop at the neighbor’s', S.dry ? 'Unreliable' : fmt(s, 2) + ' m']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
       $('wellRead').textContent = S.dry ? 'The aquifer can’t feed the well this fast. Pump less, or find coarser ground.' : s < 1 ? 'The neighbor loses less than a meter.' : 'The neighbor loses a meter or more and may have to lower the pump.';
-      const ok = Q >= 1500 && t >= 90 && s < 1 && !S.dry; if (touched) verdict('well', ok, ok ? `Target met. ${fmt(Q)} m³ a day for ${t} days, and the neighbor is down only ${fmt(s, 2)} m.` : Q < 1500 ? 'Keep the pump at 1,500 m³ a day or more.' : t < 90 ? 'Keep pumping for at least 90 days.' : ''); sc.paint();
+      const ok = Q >= 1500 && t >= 90 && s < 1 && !S.dry; if (touched) verdict('well', ok, ok ? `You did it. ${fmt(Q)} m³ a day for ${t} days, and the neighbor is down only ${fmt(s, 2)} m.` : Q < 1500 ? 'Keep the pump at 1,500 m³ a day or more.' : t < 90 ? 'Keep pumping for at least 90 days.' : ''); sc.paint();
     };
     bind(['pump', 'days', 'dist', 'soil'], () => { touched = true; upd(); }); upd();
   }

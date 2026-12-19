@@ -20,7 +20,7 @@ img,canvas{max-width:100%;display:block}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
 .band{padding-block:clamp(56px,7vw,104px)}.panel{background:var(--panel)}
 .skip{position:absolute;left:-999px;z-index:9;background:var(--white);padding:12px}.skip:focus{left:12px;top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#fff;font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--line);border-color:var(--line);color:#fff}.btn:active{transform:translateY(1px)}
 .btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
 .top{display:flex;flex-wrap:wrap;gap:2px 28px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--rule)}
@@ -33,7 +33,6 @@ footer a{color:#fff;display:inline-block;padding:10px 0}footer .mail{font:400 cl
 footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
 .page .wrap.intro{padding-block:clamp(36px,5vw,64px) clamp(28px,4vw,48px)}
 .page h1{font-size:clamp(42px,6vw,68px);font-weight:400}.page .lead{font:400 clamp(20px,2vw,24px)/1.45 var(--serif);margin:16px 0 0;color:var(--soft);max-width:40em}
-.fig{font:400 14px/1.4 var(--cond);color:var(--soft)}
 @media(max-width:600px){.top nav{width:100%;justify-content:space-between;gap:0 8px}.brand{padding-bottom:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}

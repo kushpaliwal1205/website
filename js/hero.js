@@ -1,4 +1,4 @@
-/* Fig. 1 on the home page: a tracer pulse in a gravel-bed stream, drawn as a longitudinal section.
+/* The stream drawing at the top of the home page.
    Click the water to release tracer, or above it to start a storm. */
 (() => {
   const cv = document.getElementById('river'); if (!cv) return;
@@ -29,11 +29,7 @@
 
   function paintScene() {
     seed = 7; let c; [back, c] = layer();
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-    c.lineWidth = 1; c.strokeStyle = '#F0F3F4'; c.beginPath();
-    for (let x = .5; x < W; x += 12) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = .5; y < H; y += 12) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke();
-    c.strokeStyle = '#E3E9EB'; c.beginPath();
-    for (let x = .5; x < W; x += 60) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = .5; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke();
+    c.fillStyle = '#F6F9FA'; c.fillRect(0, 0, W, H);
 
     [front, c] = layer();
     const narrow = W < 640;
@@ -54,15 +50,7 @@
     }
     c.setLineDash([]); c.restore();
     c.strokeStyle = INK; c.lineWidth = 1.6; c.beginPath(); for (let x = 0; x <= W + 4; x += 4) c.lineTo(x, bed(x)); c.stroke();
-    c.strokeStyle = SOFT; c.lineWidth = 1; c.setLineDash([8, 5]); c.beginPath(); c.moveTo(0, zoneY); c.lineTo(W, zoneY); c.stroke(); c.setLineDash([]);
-    label(c, narrow ? 'Hyporheic zone' : 'Hyporheic zone: water and tracer exchange through the bed', 12, zoneY + 12);
-    if (H - zoneY > 60) label(c, 'Gravel bed', 12, H - 12);
-    // dimension line between injection and station
-    const dy = Math.max(26, wl - 40);
-    c.strokeStyle = SOFT; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(injX, dy - 8); c.lineTo(injX, dy + 8); c.moveTo(gaugeX, dy - 8); c.lineTo(gaugeX, dy + 8); c.stroke();
-    arrow(c, (injX + gaugeX) / 2, dy, injX + 1, dy, 7); arrow(c, (injX + gaugeX) / 2, dy, gaugeX - 1, dy, 7);
-    label(c, '300 m reach', (injX + gaugeX) / 2, dy - 12, 'center', INK, 14);
+    label(c, narrow ? 'Gravel bed' : 'Gravel bed: some water, and dye, seeps through it', 12, H - 14);
   }
   function size() {
     const r = cv.getBoundingClientRect(); if (!r.width || (r.width === W && r.height === H)) return;
@@ -104,8 +92,8 @@
     binT += dt; if (!bins.length) bins = [0]; if (binT > .5) { binT = 0; bins.push(0); if (bins.length > 90) bins.shift(); }
     if (wet) for (let i = 0; i < W * dt * .45; i++) drops.push({ x: Math.random() * (W + 80), y: -10 - Math.random() * 30, v: 520 + Math.random() * 140 });
     for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.y += d.v * dt; d.x -= 60 * dt; if (d.y > surface(d.x)) drops.splice(i, 1); }
-    if (inBed > 60 && passed > 40) tell('bed', 'Some tracer has entered the bed. It returns late, so watch for a long tail at station B.');
-    if (stage > 18) tell('rain', 'Storm flow: the stage rises quickly and recedes slowly, and tracer released now travels faster.');
+    if (inBed > 60 && passed > 40) tell('bed', 'Some dye slipped into the gravel. It comes out late, so watch the sensor reading after the main peak.');
+    if (stage > 18) tell('rain', 'The river rises fast and drains slowly. Dye released now travels faster.');
   }
   function tell(k, t) { if (!told[k]) { told[k] = 1; say.textContent = t; } }
   function draw() {
@@ -121,26 +109,20 @@
     // water level symbol
     const vx = W * (narrow ? .58 : .5), vy = surface(vx) - 3; ctx.fillStyle = LINE; ctx.beginPath(); ctx.moveTo(vx - 7, vy - 11); ctx.lineTo(vx + 7, vy - 11); ctx.lineTo(vx, vy); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(vx - 10, vy + 7); ctx.lineTo(vx + 10, vy + 7); ctx.moveTo(vx - 6, vy + 11); ctx.lineTo(vx + 6, vy + 11); ctx.stroke();
-    if (!narrow) label(ctx, stage > 2 ? 'Water surface, storm stage' : 'Water surface', vx + 14, vy - 6);
-    // velocity profile
-    if (!narrow) {
-      const px = W * .045, top = surface(px), bot = bed(px); ctx.strokeStyle = INK; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bot); ctx.stroke();
-      for (let k = 1; k <= 5; k++) { const z = k / 5.4, yy = bot - (bot - top) * z, L = 10 + 44 * Math.log(1 + 9 * z) / Math.log(10) * (1 + stage / 40); arrow(ctx, px, yy, px + L, yy, 5); }
-      label(ctx, 'Flow', px, top - 14, 'left', INK, 14);
-    }
+    if (stage > 2 && !narrow) label(ctx, 'River rising', vx + 14, vy - 6);
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.2; arrow(ctx, 16 + 40, 22, 16 + 84, 22, 6); label(ctx, 'Flow', 16, 22, 'left', INK, 14);
     // tracer
     ctx.fillStyle = 'rgba(180,35,58,.72)'; for (const p of dye) if (!p.b) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, 7); ctx.fill(); }
     ctx.drawImage(front, 0, 0, W, H);
     ctx.fillStyle = 'rgba(120,18,34,.9)'; for (const p of dye) if (p.b) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); }
     // injection point
     ctx.strokeStyle = INK; ctx.lineWidth = 1.2; arrow(ctx, injX, surface(injX) - 30, injX, surface(injX) + 16, 7);
-    label(ctx, 'Injection', injX + 8, surface(injX) - 26, 'left', INK, 14);
+    label(ctx, 'Dye goes in', injX + 8, surface(injX) - 26, 'left', INK, 14);
     // station B
     const sy = surface(gaugeX); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(gaugeX, sy - 30); ctx.lineTo(gaugeX, (sy + bedY) / 2); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gaugeX, (sy + bedY) / 2 + 6, 6, 0, 7); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(gaugeX - 4, (sy + bedY) / 2 + 2); ctx.lineTo(gaugeX + 4, (sy + bedY) / 2 + 10); ctx.moveTo(gaugeX + 4, (sy + bedY) / 2 + 2); ctx.lineTo(gaugeX - 4, (sy + bedY) / 2 + 10); ctx.stroke();
-    const sR = gaugeX + 80 > W; label(ctx, 'Station B', sR ? gaugeX - 8 : gaugeX + 8, sy - 26, sR ? 'right' : 'left', INK, 14);
+    const sR = gaugeX + 80 > W; label(ctx, 'Sensor', sR ? gaugeX - 8 : gaugeX + 8, sy - 26, sR ? 'right' : 'left', INK, 14);
     // rain
     if (drops.length) { ctx.strokeStyle = 'rgba(79,95,102,.55)'; ctx.lineWidth = 1; ctx.beginPath(); for (const d of drops) { ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + 2, d.y - 13); } ctx.stroke(); }
     // chart recorder
@@ -158,11 +140,11 @@
   const act = f => { f(); if (calm.matches) { for (let i = 0; i < 300; i++) step(1 / 30); draw(); } else if (paused) toggle(); };
   const pauseBtn = document.getElementById('pause');
   function toggle() { paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; }
-  function storm() { act(() => { rain = 5; say.textContent = 'Storm event: rain is falling on the catchment and the stage is rising.'; }); }
+  function storm() { act(() => { rain = 5; say.textContent = 'Rain is falling. Watch the river rise.'; }); }
   cv.addEventListener('click', e => {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     if (y < surface(x)) return storm();
-    act(() => { release(x, Math.min(y, bed(x) - 10)); if (x > gaugeX) say.textContent = 'That release is downstream of station B. Release upstream, to the left, to see it arrive.'; });
+    act(() => { release(x, Math.min(y, bed(x) - 10)); if (x > gaugeX) say.textContent = 'That dye is already past the sensor. Try releasing some upstream, to the left.'; });
   });
   document.getElementById('dropDye').addEventListener('click', () => act(() => release(injX, wl + (bedY - wl) * (.3 + Math.random() * .35))));
   document.getElementById('rain').addEventListener('click', storm);
