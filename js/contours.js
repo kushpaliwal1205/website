@@ -3,6 +3,7 @@
   const c = document.getElementById('sky'), end = document.querySelector('[data-sky-end]');
   if (!c || !end) return;
   const x = c.getContext('2d');
+  Object.assign(c.style, { position: 'absolute', top: '0', left: '0', zIndex: '0', pointerEvents: 'none' });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const P = new Uint8Array(512), G = new Float32Array(256);
