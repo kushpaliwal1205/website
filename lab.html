@@ -16,10 +16,10 @@
 .jump a::before,.chal i{content:'';flex:none;width:14px;height:14px;border:1.5px solid var(--ink);background:#fff}.jump a.done::before,.chal.done i{background:var(--dye);border-color:var(--dye)}
 .jump a:hover{color:var(--dye)}#score{margin:10px 0 0;color:var(--soft);min-height:1.6em}
 .exp{border-top:1px solid var(--rule)}
-.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 56px;align-items:end;margin-bottom:26px}.head>p{margin:0;font-size:18px;color:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 56px;align-items:end;margin-bottom:18px}.head>p{margin:0;font-size:18px;color:var(--soft)}
 .scene{width:100%;height:clamp(280px,34vw,400px);border-radius:14px}
 #channelScene{cursor:crosshair}
-.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;margin-top:28px;align-items:start}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;margin-top:20px;align-items:start}
 .ctls{display:grid;gap:18px}.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-weight:500}
 .ctl output{font:400 19px/1.4 var(--serif)}.ctl input,.ctl select{grid-column:1/-1;width:100%}
 .ctl select{min-height:46px;font:400 16px var(--sans);padding:8px 12px;border:1px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);margin-top:4px}
@@ -34,16 +34,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:0}.nums dt{line-height:1.35;color:var(--soft);font-size:15px}.nums dd{margin:4px 0 0;font:400 clamp(30px,3.2vw,40px)/1.1 var(--serif)}
 .meter{margin-bottom:28px}.meter .bar{height:10px;background:linear-gradient(90deg,#D5E4EA 0 50%,#EFD3D8 50%);position:relative}.meter i{position:absolute;top:-8px;left:0;width:4px;height:26px;margin-left:-2px;background:var(--ink)}
 .meter .ends{display:flex;justify-content:space-between;margin-top:10px;font:400 14px var(--cond);color:var(--soft)}
-.chal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;border:1px solid var(--rule);border-radius:12px;background:#fff;padding:16px 20px;margin-top:32px}.chal i{position:relative;top:2px}
+.chal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;border:1px solid var(--rule);border-radius:12px;background:#fff;padding:14px 20px;margin-top:22px}.chal i{position:relative;top:2px}
 .chal p{margin:0;max-width:none}.chal .res{grid-column:2;color:var(--dye);font-weight:500}.chal .res:empty{display:none}
-.why{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 56px;margin-top:28px}.why p:last-child{margin-bottom:0}
+.why{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 56px;margin-top:20px}.why p:last-child{margin-bottom:0}
 summary{font:500 19px/1.3 var(--serif);cursor:pointer;min-height:44px;display:list-item;padding:9px 0}details p{font-size:16px}.link{margin-top:8px;color:var(--soft)}
 @media(max-width:800px){.head,.bench,.why{grid-template-columns:minmax(0,1fr)}.scene{height:300px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page"><header class="top wrap"><a class="brand" href="index.html">Kush Paliwal</a><nav aria-label="Main"><a href="lab.html" aria-current="page">Water lab</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="Kush-Paliwal-CV.pdf">CV</a></nav></header><div class="wrap intro"><h1>Water Lab</h1><p class="lead">Four experiments follow a raindrop from the street to the river to the aquifer. Move the sliders, watch what happens, and try to beat each challenge.</p>
+<div class="page"><header class="top wrap"><a class="brand" href="index.html">Kush Paliwal</a><nav aria-label="Main"><a href="index.html">About</a><a href="experience.html">Experience</a><a href="research.html">Research</a><a href="lab.html" aria-current="page">Water Lab</a></nav></header><div class="wrap intro"><h1>Water Lab</h1><p class="lead">Four experiments follow a raindrop from the street to the river to the aquifer. Move the sliders, watch what happens, and try to beat each challenge.</p>
 <nav class="jump" aria-label="Experiments"><a href="#storm" data-j="storm">Urban runoff</a><a href="#channel" data-j="channel">Open-channel flow</a><a href="#tracer" data-j="tracer">Tracer transport</a><a href="#well" data-j="well">Well drawdown</a></nav><p id="score" role="status"></p></div></div>
 <main id="main"><section class="band exp " id="storm" aria-labelledby="stormH"><div class="wrap">
 <div class="head"><h2 id="stormH">Urban runoff</h2><p>Rain on grass mostly soaks in. Rain on pavement has nowhere to go but the river. Build your town, then run a one-hour storm over it.</p></div>

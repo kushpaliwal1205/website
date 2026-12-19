@@ -18,20 +18,20 @@ p{margin:0 0 1em;max-width:66ch}a{color:var(--line);text-decoration-thickness:1p
 img,canvas{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--dye);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
-.band{padding-block:clamp(56px,7vw,104px)}.panel{background:var(--panel)}
+.band{padding-block:clamp(36px,4.5vw,64px)}.panel{background:var(--panel)}
 .skip{position:absolute;left:-999px;z-index:9;background:var(--white);padding:12px}.skip:focus{left:12px;top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--line);border-color:var(--line);color:#fff}.btn:active{transform:translateY(1px)}
 .btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
-.top{display:flex;flex-wrap:wrap;gap:2px 28px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;gap:2px 28px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--rule)}
 .brand{font:500 22px/1 var(--serif);color:var(--ink);text-decoration:none;padding:12px 0}
 .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.6vw,34px)}
 .top nav a{color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;padding:12px 0}
 .top nav a:hover{color:var(--dye)}.top nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink)}
-footer{background:var(--ink);color:#D5DEE1}footer .wrap{padding-block:56px;display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:center}
+footer{background:var(--ink);color:#D5DEE1}footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:center}
 footer a{color:#fff;display:inline-block;padding:10px 0}footer .mail{font:400 clamp(24px,3.2vw,34px)/1.2 var(--serif)}
 footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
-.page .wrap.intro{padding-block:clamp(36px,5vw,64px) clamp(28px,4vw,48px)}
+.page .wrap.intro{padding-block:clamp(24px,3.5vw,44px) clamp(18px,2.5vw,28px)}
 .page h1{font-size:clamp(42px,6vw,68px);font-weight:400}.page .lead{font:400 clamp(20px,2vw,24px)/1.45 var(--serif);margin:16px 0 0;color:var(--soft);max-width:40em}
 @media(max-width:600px){.top nav{width:100%;justify-content:space-between;gap:0 8px}.brand{padding-bottom:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
