@@ -3,81 +3,67 @@
 <head>
 <meta charset="utf-8">
 <title>Kush Paliwal</title>
-<meta name="claude:search" content="Personal website of a water resources engineer and Ph.D. candidate. Visitors release dye in an animated river, make it rain, and open a lab of four interactive hydrology experiments. Also holds research, publications, teaching and CV. Illustrated river scene with pink dye. Portfolio, academic homepage.">
+<meta name="claude:search" content="Personal website of a water resources engineer and Ph.D. candidate. Visitors release tracer in an animated stream section, trigger a storm, and open a lab of four interactive hydrology experiments. Also holds research, publications, teaching and CV. Drawn as a technical cross-section with a red tracer. Portfolio, academic homepage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Kush Paliwal is a water resources specialist at Hanson Professional Services and a Ph.D. candidate at Purdue University. Explore his research and play with four interactive water experiments.">
 <meta property="og:title" content="Kush Paliwal"><meta property="og:description" content="Kush Paliwal is a water resources specialist at Hanson Professional Services and a Ph.D. candidate at Purdue University. Explore his research and play with four interactive water experiments."><meta property="og:type" content="website">
 <link rel="canonical" href="https://www.kushpaliwal.com/">
-<link rel="icon" href="img/icon-kp.svg" type="image/svg+xml"><link rel="icon" href="img/icon-kp-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon-kp.png">
-<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/icon-kp2.svg" type="image/svg+xml"><link rel="icon" href="img/icon-kp2-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon-kp2.png">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/plex-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <style>
-.hero{position:relative;height:clamp(660px,94svh,880px);background:#BFE6EA;overflow:hidden}
-#river{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
-.hero .top,.say{position:relative;pointer-events:none}.hero .top a{pointer-events:auto}
-.say{padding-top:clamp(8px,2.4vw,28px)}.say h1{font-size:clamp(40px,6.4vw,78px);font-weight:800;max-width:11em;line-height:1}
-.say .tag{font:700 clamp(21px,2.2vw,28px)/1.3 var(--head);max-width:24em;margin:14px 0 0}.say .role{font-size:clamp(16px,1.4vw,18px);max-width:34em;margin:14px 0 0;font-weight:700;line-height:1.45;color:#21474F}
-.deck{position:absolute;inset:auto 0 0;padding-bottom:18px;pointer-events:none}
-.deck .wrap{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-end}
-.keys{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
-#riverSay{margin:10px 0 0;background:#fff;border-radius:10px;padding:8px 14px;max-width:34em;line-height:1.4;font-size:16px}
-.deck figure{margin:0;background:#fff;border-radius:10px;padding:10px 12px 8px;flex:0 0 min(340px,34vw)}#strip{width:100%;height:78px}
-figcaption{font-weight:700;font-size:15px;line-height:1.3;margin-top:6px}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 64px;align-items:start}.two p:first-child{font-size:20px}
-.labs{background:#fff;padding-bottom:clamp(40px,5vw,72px)}
-.land{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 32px}
-.land a{color:var(--ink);text-decoration:none;display:block}.land svg{display:block;width:100%;height:auto}
-.land h3,.land p{padding-inline:clamp(14px,1.8vw,28px)}.land h3{margin-top:20px;font-size:clamp(20px,1.9vw,26px);color:var(--water);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.land p{margin:8px 0 0}
-.land a:hover h3{color:var(--dye)}.land a:hover svg{filter:saturate(1.35)}
-.about{background:var(--deep);color:#E2F3F3}.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px;align-items:center}
-.about img{width:100%;height:auto;max-width:400px;border-radius:14px}.about h2{margin-bottom:22px;color:#fff}.about a{color:#fff;font-weight:700}.about p{font-size:18px}
-.paper{background:var(--sand)}.cite{border-top:2px solid rgba(11,43,51,.25);padding-top:16px;margin-top:22px}.cite a{font-weight:700;color:var(--ink)}
-@media(max-width:860px){.hero{height:auto}.hero #river{height:clamp(600px,92svh,760px)}.hero{padding-top:0;min-height:0}.hero .say{min-height:calc(clamp(600px,92svh,760px) - 120px)}
-.deck{position:relative;margin-top:-8px;background:#C79652;padding-block:14px 22px}.deck .wrap{flex-direction:column;align-items:stretch}.deck figure{flex:auto}
-.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.land{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.about img{max-width:280px}}
-@media(max-width:480px){.land h3{font-size:19px}.land p{font-size:16px;line-height:1.45}}
+.hero{padding-bottom:clamp(40px,5vw,72px)}
+.who{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:12px 56px;align-items:end;padding-block:clamp(28px,3.6vw,48px) clamp(24px,2.6vw,36px)}
+.who h1{font-size:clamp(50px,6.6vw,86px);font-weight:400;line-height:1;letter-spacing:-.02em}
+.who .tag{font:400 clamp(21px,2vw,26px)/1.4 var(--serif);margin:0 0 14px}.who .role{font-size:16px;color:var(--soft);margin:0;line-height:1.6}
+.plate{margin:0;border:1px solid var(--ink);background:#fff}
+#river{width:100%;height:clamp(290px,30vw,400px);cursor:crosshair;border-bottom:1px solid var(--ink)}
+.deck{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.keys{padding:16px 18px;border-right:1px solid var(--ink)}.btns{display:flex;flex-wrap:wrap;gap:8px}
+#riverSay{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--soft)}
+.rec{padding:14px 18px 10px}#strip{width:100%;height:76px}.rec .fig{margin:6px 0 0}
+.tb{display:flex;border-top:1px solid var(--ink);font:400 14px/1.4 var(--cond);color:var(--soft)}.tb span{padding:8px 18px}.tb span:first-child{border-right:1px solid var(--ink);color:var(--ink);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;align-items:start}.labs .two p:first-child{font-size:19px;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin:44px 0 40px}
+.figs a{color:var(--ink);text-decoration:none;display:block}.figs figure{margin:0;border:1px solid var(--rule);background:#fff;padding:10px}.figs svg{display:block;width:100%;height:auto}
+.figs .fig{margin:12px 0 2px}.figs h3{font-size:23px}.figs p:last-child{margin:6px 0 0;font-size:16px;color:var(--soft)}
+.figs a:hover h3{color:var(--dye)}.figs a:hover figure{border-color:var(--ink)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px;align-items:center}
+.about img{width:100%;height:auto;max-width:380px;border:1px solid var(--rule)}.about h2{margin-bottom:20px}
+.cite{border-top:1px solid var(--rule);padding-top:16px;margin-top:24px;font-size:16px}.cite a{font:500 19px/1.4 var(--serif);color:var(--ink)}
+@media(max-width:900px){.who,.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.about img{max-width:280px}}
+@media(max-width:700px){.deck{grid-template-columns:minmax(0,1fr)}.keys{border-right:0;border-bottom:1px solid var(--ink)}#river{height:320px}}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}.tb{flex-direction:column}.tb span:first-child{border-right:0;border-bottom:1px solid var(--ink)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kush Paliwal", "url": "https://www.kushpaliwal.com/", "jobTitle": "Water Resources Specialist", "worksFor": {"@type": "Organization", "name": "Hanson Professional Services"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Purdue University"}, "sameAs": ["https://scholar.google.com/citations?user=kXhxYVAAAAAJ", "https://www.linkedin.com/in/kushpaliwal/", "https://x.com/KushPaliwal1"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <section class="hero" aria-label="Introduction">
-<canvas id="river" role="img" aria-label="An animated river seen from the side. Dye released upstream spreads out, slips into the gravel bed and drifts past a measuring gauge."></canvas>
 <header class="top wrap"><nav aria-label="Main"><a href="lab.html">Water lab</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="Kush-Paliwal-CV.pdf">CV</a></nav></header>
-<div class="wrap say"><h1>Kush Paliwal</h1><p class="tag">I study how water moves through rivers, towns and aquifers, and what it carries along.</p><p class="role">Water Resources Specialist, Hanson Professional Services<br>Ph.D. candidate in Civil Engineering, Purdue University</p></div>
-<div class="deck"><div class="wrap"><div><div class="keys"><button class="btn" id="dropDye">Drop some dye</button><button class="btn alt" id="rain">Make it rain</button><button class="btn alt" id="pause">Pause</button></div><p id="riverSay" role="status">Click or tap the river to release dye, or the sky for rain.</p></div>
-<figure><canvas id="strip" aria-hidden="true"></canvas><figcaption>Dye passing the gauge, live</figcaption></figure></div></div>
+<div class="wrap who"><h1>Kush Paliwal</h1><div><p class="tag">I study how water moves through rivers, towns and aquifers, and what it carries along.</p><p class="role">Water Resources Specialist, Hanson Professional Services<br>Ph.D. candidate in Civil Engineering, Purdue University</p></div></div>
+<div class="wrap"><figure class="plate">
+<canvas id="river" role="img" aria-label="A longitudinal section of a gravel-bed stream. Red tracer released at the injection point spreads downstream, part of it moves through the bed, and it passes station B 300 meters away."></canvas>
+<div class="deck"><div class="keys"><div class="btns"><button class="btn" id="dropDye">Release tracer</button><button class="btn alt" id="rain">Storm event</button><button class="btn alt" id="pause">Pause</button></div><p id="riverSay" role="status">Click the water to release tracer, or above it to start a storm.</p></div>
+<div class="rec"><canvas id="strip" aria-hidden="true"></canvas><p class="fig">Tracer concentration at station B, live</p></div></div>
+<figcaption class="tb"><span>Fig. 1</span><span>Tracer pulse in a gravel-bed stream. Schematic, not to scale.</span></figcaption>
+</figure></div>
 </section>
 <main id="main">
-<section class="band labs"><div class="wrap"><div class="two"><h2>Play with the questions I work on</h2><p>Four hands-on experiments follow a raindrop from the street to the river to the aquifer. Each one runs a real equation that engineers use, and each has a challenge to beat.</p></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="land">
-<rect width="1200" height="300" fill="#CFECEE"/><circle cx="1060" cy="52" r="24" fill="#FFE39A"/>
-<path d="M0 96C120 60 210 92 330 118S620 96 780 120 1060 88 1200 108V300H0Z" fill="#A5D6C6"/>
-<path d="M0 138C90 128 190 150 300 168L420 206C520 214 560 212 640 212H870C900 206 905 160 930 156H1200V300H0Z" fill="#E7C281"/>
-<path d="M0 138C90 128 190 150 300 168L300 178C190 160 90 138 0 148ZM930 156H1200V166H926Z" fill="#3F8E6B"/>
-<path d="M300 150C350 156 380 176 420 186 500 182 560 178 640 178H884C890 200 880 212 870 212H640C560 212 520 214 420 206L300 168Z" fill="#1C8593"/>
-<path d="M300 150C350 156 380 176 420 186 500 182 560 178 640 178H884" fill="none" stroke="#fff" stroke-width="3"/>
-<g fill="#7FA9B2"><circle cx="92" cy="48" r="18"/><circle cx="118" cy="38" r="24"/><circle cx="148" cy="48" r="17"/><rect x="90" y="48" width="60" height="18" rx="9"/></g>
-<path d="M92 78l-6 22M112 76l-6 22M132 78l-6 22M152 76l-6 22M102 104l-5 18M124 104l-5 18" stroke="#1C8593" stroke-width="4" stroke-linecap="round"/>
-<g><path d="M186 152v-30h34v34z" fill="#FBF3DF"/><path d="M181 124l22-19 22 19z" fill="#C5634A"/><path d="M234 160v-40h28v45z" fill="#EAF4F2"/><path d="M229 121l19-16 19 16z" fill="#0B6474"/><path d="M194 132h8v9h-8zM242 130h9v10h-9z" fill="#12505D"/><path d="M36 138v-20M62 138v-18" stroke="#6B4A2E" stroke-width="5"/><circle cx="36" cy="106" r="16" fill="#2F7A5B"/><circle cx="62" cy="110" r="13" fill="#3F9270"/></g>
-<g><path d="M470 176c6 13 44 13 50-2l-10-6-16 4c-8-2-16-2-24 4z" fill="#FFC93C"/><circle cx="508" cy="159" r="11" fill="#FFC93C"/><path d="M518 158l12 3-12 4z" fill="#E8642C"/><circle cx="511" cy="156" r="2" fill="#0B2B33"/><path d="M356 151c14 8 26 16 40 22M440 196h34M540 196h30" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>
-<g fill="#FF4D93"><ellipse cx="690" cy="194" rx="26" ry="11"/><circle cx="728" cy="190" r="6"/><circle cx="744" cy="199" r="5"/><circle cx="762" cy="189" r="4"/><circle cx="784" cy="197" r="4"/><circle cx="808" cy="192" r="3"/><circle cx="836" cy="198" r="3"/></g><g fill="#B0084C"><circle cx="712" cy="226" r="4"/><circle cx="740" cy="234" r="4"/><circle cx="772" cy="228" r="3"/></g>
-<path d="M926 204C980 206 1022 214 1042 246 1062 214 1120 206 1200 203V300H926Z" fill="#3AA3AE"/><path d="M926 204C980 206 1022 214 1042 246 1062 214 1120 206 1200 203" fill="none" stroke="#0B6474" stroke-width="3"/>
-<path d="M1036 152h12v128h-12z" fill="#fff" stroke="#0B2B33" stroke-width="2"/><path d="M1026 132h32v24h-32z" fill="#0B6474"/><path d="M1058 138h16v12" fill="none" stroke="#0B6474" stroke-width="6"/>
-<g fill="#B98748"><circle cx="60" cy="210" r="6"/><circle cx="150" cy="250" r="8"/><circle cx="250" cy="216" r="5"/><circle cx="350" cy="262" r="8"/><circle cx="470" cy="240" r="5"/><circle cx="590" cy="270" r="7"/><circle cx="660" cy="256" r="5"/><circle cx="820" cy="250" r="7"/><circle cx="960" cy="184" r="4"/><circle cx="1130" cy="186" r="4"/></g>
-</g></defs></svg><div class="land"><a href="lab.html#storm"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#land"/></svg><h3>Pave a town, then make it rain</h3><p>How much concrete can a town pour before a storm floods its bridge?</p></a><a href="lab.html#channel"><svg viewBox="300 0 300 300" aria-hidden="true"><use href="#land"/></svg><h3>Throw a pebble in a river</h3><p>Some rivers run so fast that a ripple can never travel upstream.</p></a><a href="lab.html#tracer"><svg viewBox="600 0 300 300" aria-hidden="true"><use href="#land"/></svg><h3>Follow the pink dye</h3><p>A splash of dye passes in minutes. So why does it keep turning up for an hour?</p></a><a href="lab.html#well"><svg viewBox="900 0 300 300" aria-hidden="true"><use href="#land"/></svg><h3>Share the groundwater</h3><p>Pump one well and the water drops in the next one. How far apart is fair?</p></a></div>
-<div class="wrap"><a class="btn" href="lab.html">Open the Water Lab</a></div></section>
-<section class="band about"><div class="wrap"><img src="img/kush-paliwal.jpg" width="500" height="625" alt="Kush Paliwal smiling outdoors in front of a brick building">
-<div><h2>Water at work, in streets and in streams</h2>
-<p>At Hanson I do hydraulic and hydrologic modeling and stormwater design for infrastructure and public-sector clients.</p>
+<section class="band labs"><div class="wrap"><div class="two"><h2>Four experiments from my field</h2><p>Each runs a real engineering equation in your browser. Change the conditions, watch the result, and try to meet the design target.</p></div>
+<div class="figs"><a href="lab.html#storm"><figure><svg viewBox="0 0 280 170" aria-hidden="true"><g fill="none" stroke="#14232B" stroke-width="1.2"><path d="M34 18V146H266"/><path d="M40 18h14v14H40zM54 18h14v30H54zM68 18h14v22H68zM82 18h14v9H82z" fill="#E4EEF2"/></g><path d="M34 140C70 140 82 126 104 100 128 72 150 128 182 136 212 142 236 140 266 140" fill="none" stroke="#7E8D93" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M34 140C58 140 66 128 78 92 90 52 100 50 110 86 122 128 150 138 266 140" fill="none" stroke="#B4233A" stroke-width="2"/><g font-family="IBM Plex Sans Condensed,Arial Narrow,sans-serif" font-size="12" fill="#4F5F66"><text x="114" y="62">Paved town</text><text x="176" y="124">Grass</text><text x="100" y="30">Rainfall</text><text x="236" y="160">Time</text><text x="4" y="14">Flow</text></g></svg></figure><p class="fig">Fig. 2a</p><h3>Urban runoff</h3><p>How much paving can a town add before a storm floods its bridge?</p></a><a href="lab.html#channel"><figure><svg viewBox="0 0 280 170" aria-hidden="true"><path d="M14 108C60 108 104 108 136 108 142 92 150 74 160 70 200 70 230 70 266 70V140H14Z" fill="#E4EEF2"/><path d="M14 108C60 108 104 108 136 108 142 92 150 74 160 70 200 70 230 70 266 70" fill="none" stroke="#1E4E5C" stroke-width="1.6"/><path d="M14 140H266" stroke="#14232B" stroke-width="1.6"/><path d="M14 140l8 10M30 140l8 10M46 140l8 10M62 140l8 10M78 140l8 10M94 140l8 10M110 140l8 10M126 140l8 10M142 140l8 10M158 140l8 10M174 140l8 10M190 140l8 10M206 140l8 10M222 140l8 10M238 140l8 10M254 140l8 10" stroke="#7E8D93"/><path d="M140 100c4-6 10-6 12 0M148 86c4-6 10-6 12 0" fill="none" stroke="#B4233A" stroke-width="1.4"/><g stroke="#14232B" stroke-width="1.2" fill="#14232B"><path d="M30 124H70"/><path d="M70 124l-7-3v6z"/></g><g font-family="IBM Plex Sans Condensed,Arial Narrow,sans-serif" font-size="12" fill="#4F5F66"><text x="30" y="96">Fast and shallow</text><text x="30" y="84" fill="#14232B">Fr &gt; 1</text><text x="186" y="58" fill="#14232B">Fr &lt; 1</text><text x="186" y="46">Slow and deep</text><text x="116" y="30">Hydraulic jump</text></g><path d="M146 34V64" stroke="#4F5F66" stroke-dasharray="3 3"/></svg></figure><p class="fig">Fig. 2b</p><h3>Open-channel flow</h3><p>Why can a ripple not travel upstream in a fast river?</p></a><a href="lab.html#tracer"><figure><svg viewBox="0 0 280 170" aria-hidden="true"><path d="M34 18V146H266" fill="none" stroke="#14232B" stroke-width="1.2"/><path d="M34 145C60 145 70 144 80 120 90 70 96 34 104 34 112 34 118 70 128 120 138 144 150 145 266 145" fill="none" stroke="#7E8D93" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M34 145C62 145 74 142 86 108 96 78 104 76 114 96 126 118 150 128 182 134 214 139 240 141 266 142" fill="none" stroke="#B4233A" stroke-width="2"/><g font-family="IBM Plex Sans Condensed,Arial Narrow,sans-serif" font-size="12" fill="#4F5F66"><text x="112" y="34">No exchange</text><text x="160" y="120">Long tail from the bed</text><text x="236" y="160">Time</text><text x="4" y="14">Concentration</text></g></svg></figure><p class="fig">Fig. 2c</p><h3>Tracer transport</h3><p>Why does a short pulse of dye linger for an hour?</p></a><a href="lab.html#well"><figure><svg viewBox="0 0 280 170" aria-hidden="true"><path d="M14 38H266" stroke="#14232B" stroke-width="1.6"/><path d="M18 38v-5M30 38v-5M42 38v-5M150 38v-5M162 38v-5M174 38v-5M186 38v-5M198 38v-5M210 38v-5M222 38v-5M234 38v-5M246 38v-5M258 38v-5" stroke="#7E8D93"/><path d="M14 66H266" stroke="#4F5F66" stroke-dasharray="5 4"/><path d="M14 74C40 76 56 84 66 112 72 124 76 126 84 126 92 126 96 124 102 112 112 84 140 74 200 70 230 68 250 67 266 67V140H14Z" fill="#E4EEF2"/><path d="M14 74C40 76 56 84 66 112 72 124 76 126 84 126 92 126 96 124 102 112 112 84 140 74 200 70 230 68 250 67 266 67" fill="none" stroke="#B4233A" stroke-width="2"/><path d="M80 24V138M88 24V138" stroke="#14232B" stroke-width="1.4"/><path d="M80 112h8M80 118h8M80 124h8M80 130h8" stroke="#14232B"/><circle cx="84" cy="18" r="7" fill="#fff" stroke="#14232B" stroke-width="1.3"/><path d="M14 140H266M18 140l8 10M34 140l8 10M50 140l8 10M66 140l8 10M82 140l8 10M98 140l8 10M114 140l8 10M130 140l8 10M146 140l8 10M162 140l8 10M178 140l8 10M194 140l8 10M210 140l8 10M226 140l8 10M242 140l8 10" stroke="#7E8D93"/><g font-family="IBM Plex Sans Condensed,Arial Narrow,sans-serif" font-size="12" fill="#4F5F66"><text x="104" y="22">Pumping well</text><text x="150" y="60">Initial water table</text><text x="112" y="104">Cone of depression</text></g></svg></figure><p class="fig">Fig. 2d</p><h3>Well drawdown</h3><p>How far does one well’s pumping reach?</p></a></div>
+<a class="btn" href="lab.html">Open the Water Lab</a></div></section>
+<section class="band panel about"><div class="wrap"><img src="img/kush-paliwal.jpg" width="500" height="625" alt="Kush Paliwal smiling outdoors in front of a brick building">
+<div><h2>About</h2>
+<p>At Hanson Professional Services I do hydraulic and hydrologic modeling and stormwater design for infrastructure and public-sector clients.</p>
 <p>My research asks what happens to the things water carries: how far they travel, how long the streambed holds on to them, and what a sample taken downstream can tell you about what happened upstream. I work between fluid mechanics, hydrogeology and biology, in the lab, in the field and in code.</p>
-<p>It started at Shiv Nadar University in India, where water first got hold of me. I teach it too: in 2026 I received the Magoon Outstanding Teaching Award from Purdue’s College of Engineering.</p>
-<p><a href="experience.html">See my experience and teaching</a></p></div></div></section>
+<p>My path began at Shiv Nadar University in India. I also teach: in 2026 I received the Magoon Outstanding Teaching Award from Purdue’s College of Engineering.</p>
+<p><a href="experience.html">Experience and teaching</a></p></div></div></section>
 <section class="band paper"><div class="wrap two"><div><h2>What a streambed holds back</h2></div><div>
 <p>In laboratory channels, my co-authors and I compared flat and gravel beds. Gravel exchanged and held back more of the environmental DNA drifting past. When the water was slow, that DNA also traveled more slowly than a dissolved tracer did.</p>
 <p>So the streambed, and not only the water above it, shapes how far a signal travels.</p>
 <p class="cite"><a href="https://pubs.acs.org/doi/10.1021/acs.est.5c11215">Laboratory Study on Fate and Transport of Water-Borne eDNA: A Tale of Tempered Tails and Parafluvial Processes</a><br>Paliwal, Aubeneau and Govindaraju, <em>Environmental Science &amp; Technology</em>, 2026</p>
-<a class="btn" href="research.html">See all research</a></div></div></section>
+<a class="btn alt" href="research.html">All research</a></div></div></section>
 </main>
 <footer id="contact"><div class="wrap"><a class="mail" href="mailto:kpaliwal@purdue.edu">kpaliwal@purdue.edu</a>
 <nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=kXhxYVAAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/kushpaliwal/">LinkedIn</a><a href="https://x.com/KushPaliwal1">X</a></nav></div></footer>
