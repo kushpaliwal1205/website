@@ -16,6 +16,19 @@
     const p = (((x + 40) % DUNE) + DUNE) % DUNE / DUNE, e = t => t * t * (3 - 2 * t);
     return bedY - AMP * (p < .78 ? e(p / .78) : 1 - e((p - .78) / .22));
   }
+  // Bedform pumping (after Elliott & Brooks 1997): the current raises the pressure on each ripple's
+  // upstream face (peak about a third of the way up) and lowers it just past the crest. Taking that
+  // pressure as a sine along the bed, Darcy flow in a bed of finite depth D has head
+  //   h = hm sin(phi) cosh(k(D - z)) / cosh(kD),  phi = 2 pi (x/L - offset),  z = depth below the bed.
+  // Pore water goes in where the pressure is high and comes back out where it is low, along loops that
+  // slow down roughly as exp(-kz) with depth, plus a weak downstream underflow.
+  const frac = x => (((x + 40) % DUNE) + DUNE) % DUNE / DUNE;
+  const phase = x => 6.2832 * (frac(x) - .05); // pressure peak at 0.30 of the ripple, low at 0.80 (crest at 0.78)
+  let V0 = 16, UG = 1.2, DB = 100;
+  function pore(x, z) { // pore-water velocity (px/s), z measured downward from the bed surface
+    const k = 6.2832 / DUNE, ph = phase(x), c = Math.cosh(k * DB);
+    return [-V0 * Math.cos(ph) * Math.cosh(k * (DB - z)) / c + UG, V0 * Math.sin(ph) * Math.sinh(k * (DB - z)) / c];
+  }
   const surface = x => wl - stage + Math.sin(x * .02 + clock * 1.4) * 1.1;
   const layer = () => { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr); return [c, x]; };
   function label(c, s, x, y, a = 'left', col = SOFT, size = 13) {
@@ -42,20 +55,26 @@
       c.beginPath(); c.ellipse(x, y, r * 1.25, r, rnd() * 3, 0, 7); c.stroke();
     }
     c.fillStyle = '#B5AA95'; for (let i = 0; i < W * (H - bedY) / 60; i++) c.fillRect(rnd() * W, bedY - AMP + rnd() * (H - bedY + AMP), 1, 1);
-    // hyporheic flow paths under each bedform
-    c.strokeStyle = '#6F8F9B'; c.lineWidth = 1.1; c.setLineDash([4, 4]);
-    for (let x0 = -40 + DUNE * .12; x0 < W + DUNE; x0 += DUNE) {
-      const a = x0, b = x0 + DUNE * .84, d = (zoneY - bedY) * .7;
-      c.beginPath(); c.moveTo(a, bed(a) + 2); c.bezierCurveTo(a + DUNE * .15, bedY + d, b - DUNE * .2, bedY + d, b, bed(b) + 2); c.stroke();
+    // pore-water flow paths: streamlines of the same field the dye follows
+    c.strokeStyle = '#6F8F9B'; c.fillStyle = '#6F8F9B'; c.lineWidth = 1.1;
+    for (let x0 = -40 - DUNE; x0 < W + DUNE; x0 += DUNE) for (const f of [.12, .2, .27, .33, .4, .48]) {
+      let x = x0 + f * DUNE, z = .5; const pts = [[x, bed(x) + z]];
+      for (let n = 0; n < 3000 && z > 0 && z < DB; n++) { // midpoint steps of a fixed length
+        const [u1, v1] = pore(x, z), m1 = Math.hypot(u1, v1) || 1, [u2, v2] = pore(x + u1 / m1, z + v1 / m1), m2 = Math.hypot(u2, v2) || 1;
+        x += 2 * u2 / m2; z += 2 * v2 / m2; pts.push([x, bed(x) + Math.max(z, 0)]);
+      }
+      c.setLineDash([4, 4]); c.beginPath(); pts.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke(); c.setLineDash([]);
+      const m = pts[Math.floor(pts.length / 2)], q = pts[Math.min(pts.length - 1, Math.floor(pts.length / 2) + 3)];
+      if (q !== m) arrow(c, m[0], m[1], q[0], q[1], 5);
     }
     c.setLineDash([]); c.restore();
     c.strokeStyle = INK; c.lineWidth = 1.6; c.beginPath(); for (let x = 0; x <= W + 4; x += 4) c.lineTo(x, bed(x)); c.stroke();
-    label(c, narrow ? 'Gravel bed' : 'Gravel bed: some water, and dye, seeps through it', 12, H - 14);
+    label(c, narrow ? 'Gravel bed' : 'Gravel bed: water dips in on each ripple\u2019s upstream face and comes back up near the crest', 12, H - 14);
   }
   function size() {
     const r = cv.getBoundingClientRect(); if (!r.width || (r.width === W && r.height === H)) return;
     W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    wl = H * .3; bedY = H * .66; zoneY = H * .86; DUNE = Math.max(150, W / 5.2); AMP = Math.max(9, H * .035);
+    wl = H * .3; bedY = H * .66; zoneY = H * .86; DUNE = Math.max(150, W / 5.2); AMP = Math.max(9, H * .035); DB = H - bedY + 6; V0 = 16 * DUNE / 210; UG = .07 * V0;
     injX = W * (W < 640 ? .2 : .16); gaugeX = W * (W < 640 ? .84 : .8); dye.length = 0;
     const s = strip.getBoundingClientRect(); strip.width = s.width * dpr; strip.height = s.height * dpr;
     paintScene();
@@ -65,7 +84,7 @@
   }
   function release(x, y, n = 320) {
     if (dye.length > 2600) dye.splice(0, n);
-    for (let i = 0; i < n; i++) dye.push({ x: x + gauss() * 6, y: y + gauss() * 8, b: 0, t: 0, T: 0, d: 0 });
+    for (let i = 0; i < n; i++) dye.push({ x: x + gauss() * 6, y: y + gauss() * 8, b: 0, z: 0 });
   }
   function step(dt) {
     clock += dt;
@@ -76,18 +95,24 @@
     let inBed = 0;
     for (let i = dye.length - 1; i >= 0; i--) {
       const p = dye[i], x0 = p.x;
-      if (p.b) { // slow path through the bed
-        p.t += dt; p.x += dt * 4; const f = p.t / p.T; p.y = bed(p.x) + p.d * Math.sin(Math.PI * Math.min(1, f)) + 2; inBed++;
-        if (f >= 1) { p.b = 0; p.y = bed(p.x) - 4; }
+      if (p.b) { // pore water: follows the pumping flow, with a little dispersion
+        const [u, v] = pore(p.x, p.z);
+        p.x += u * dt + gauss() * Math.sqrt(dt) * 1.2; p.z += v * dt + gauss() * Math.sqrt(dt) * 1.2;
+        if (p.z > DB) p.z = 2 * DB - p.z;
+        if (p.z <= 0) { if (Math.sin(phase(p.x)) < 0) { p.b = 0; p.y = bed(p.x) - 3; } else p.z = -p.z; } // out only where water wells up
+        if (p.b) { p.y = bed(p.x) + p.z; inBed++; }
       } else {
         const b = bed(p.x), h = Math.max(.02, Math.min(1, (b - p.y) / depth));
         p.x += dt * U * 1.15 * Math.pow(h, .22) + gauss() * Math.sqrt(dt) * 6;
         p.y += gauss() * Math.sqrt(dt) * 12;
         const top = surface(p.x) + 3; if (p.y < top) p.y = 2 * top - p.y;
-        if (p.y > b - 2) { if (Math.random() < .2) { p.b = 1; p.t = 0; p.T = 2 - 8 * Math.log(1 - Math.random()); p.d = 6 + Math.random() * (zoneY - bedY) * .8; } else p.y = 2 * (b - 2) - p.y; }
+        if (p.y > b - 2) { // drawn in only where the bed pressure is high (the upstream face)
+          const down = Math.sin(phase(p.x));
+          if (down > 0 && Math.random() < .55 * down) { p.b = 1; p.z = 1; p.y = b + 1; } else p.y = 2 * (b - 2) - p.y;
+        }
       }
       if (x0 < gaugeX && p.x >= gaugeX) { bins[bins.length - 1]++; passed++; }
-      if (p.x > W + 20) dye.splice(i, 1);
+      if (p.x > W + 20 || p.x < -60) dye.splice(i, 1);
     }
     binT += dt; if (!bins.length) bins = [0]; if (binT > .5) { binT = 0; bins.push(0); if (bins.length > 90) bins.shift(); }
     if (wet) for (let i = 0; i < W * dt * .45; i++) drops.push({ x: Math.random() * (W + 80), y: -10 - Math.random() * 30, v: 520 + Math.random() * 140 });
